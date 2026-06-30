@@ -1,0 +1,8 @@
+<RCC>
+    <qresource prefix="/data">
+        <file>gaia.csv</file>
+        <file>name.csv</file>
+        <file>simbad.csv</file>
+        <file>sun.csv</file>
+    </qresource>
+</RCC>

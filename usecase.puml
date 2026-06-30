@@ -1,0 +1,53 @@
+@startuml usecasediagram
+
+left to right direction
+actor User
+actor Admin
+
+'filters ska göra att bara filtrerade stjärnor är synliga
+'om filter = gul -> bara gula stjärnor syns
+package UI {
+    usecase Sök
+    usecase press_star as PS
+    usecase press_favorite as PFS
+    usecase filters
+}
+package starview {
+    usecase change_view
+    usecase Favorite_star as FS
+}
+package adminpanel {
+    usecase add_star
+    usecase change_star_info
+    usecase add_admin
+    usecase remove_user
+    usecase change_user_password
+    usecase see_user_info
+}
+usecase move_camera as MC
+
+User --> Sök
+User --> PS
+User --> FS
+User --> PFS
+User -> change_view
+User --> MC
+User --> (Tutorial)
+User --> filters
+
+Sök <-- Admin
+PS <-- Admin
+FS <-- Admin
+PFS <-- Admin
+change_view <-- Admin
+Admin --> adminpanel
+MC <-- Admin
+(Tutorial) <-- Admin
+filters <-- Admin
+
+Sök .> PS : extends
+PFS .> PS : extends
+filters .> Sök : extends
+
+
+@enduml

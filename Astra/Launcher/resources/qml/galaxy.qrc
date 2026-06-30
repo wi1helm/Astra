@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/qml">
+        <file>galaxy.qml</file>
+        <file>star.frag</file>
+        <file>star.vert</file>
+    </qresource>
+</RCC>

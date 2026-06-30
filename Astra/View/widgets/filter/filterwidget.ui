@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>FilterWidget</class>
+ <widget class="QWidget" name="FilterWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>470</width>
+    <height>309</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true"/>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="5" column="1" colspan="2">
+    <widget class="QLineEdit" name="ra_min"/>
+   </item>
+   <item row="7" column="3" colspan="2">
+    <widget class="QLineEdit" name="luminosity_max"/>
+   </item>
+   <item row="4" column="0">
+    <widget class="QLabel" name="l_dist">
+     <property name="text">
+      <string>Distance:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="1" colspan="2">
+    <widget class="QLineEdit" name="le_dist_min"/>
+   </item>
+   <item row="4" column="3" colspan="2">
+    <widget class="QLineEdit" name="le_dist_max"/>
+   </item>
+   <item row="7" column="0">
+    <widget class="QLabel" name="l_luminosity">
+     <property name="text">
+      <string>Luminosity:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="3" colspan="2">
+    <widget class="QLineEdit" name="le_mass_max"/>
+   </item>
+   <item row="8" column="0" colspan="2">
+    <widget class="QLabel" name="lTyp_4">
+     <property name="text">
+      <string>Spektralklass:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="0">
+    <widget class="QLabel" name="l_luminosity_2">
+     <property name="text">
+      <string>Ra:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="0">
+    <widget class="QLabel" name="lTyp_3">
+     <property name="text">
+      <string>Mass:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="1" colspan="2">
+    <widget class="QLineEdit" name="le_Diameter_min"/>
+   </item>
+   <item row="6" column="0">
+    <widget class="QLabel" name="l_luminosity_3">
+     <property name="text">
+      <string>Dec:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="6" column="1" colspan="2">
+    <widget class="QLineEdit" name="dec_min"/>
+   </item>
+   <item row="8" column="4">
+    <widget class="QPushButton" name="b_apply_filters">
+     <property name="enabled">
+      <bool>true</bool>
+     </property>
+     <property name="text">
+      <string>Apply filters</string>
+     </property>
+    </widget>
+   </item>
+   <item row="6" column="3" colspan="2">
+    <widget class="QLineEdit" name="dec_max"/>
+   </item>
+   <item row="2" column="3" colspan="2">
+    <widget class="QLineEdit" name="le_Diameter_max"/>
+   </item>
+   <item row="8" column="2">
+    <widget class="QComboBox" name="Spectralclass_selection"/>
+   </item>
+   <item row="3" column="1" colspan="2">
+    <widget class="QLineEdit" name="le_mass_min"/>
+   </item>
+   <item row="2" column="0">
+    <widget class="QLabel" name="lTyp_2">
+     <property name="text">
+      <string>Diameter :</string>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="3" colspan="2">
+    <widget class="QLineEdit" name="ra_max"/>
+   </item>
+   <item row="7" column="1" colspan="2">
+    <widget class="QLineEdit" name="luminosity_min"/>
+   </item>
+   <item row="1" column="1">
+    <widget class="QLabel" name="l_min">
+     <property name="text">
+      <string>Min:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="3">
+    <widget class="QLabel" name="l_max">
+     <property name="text">
+      <string>Max:</string>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

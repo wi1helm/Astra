@@ -1,0 +1,13 @@
+<RCC>
+    <qresource prefix="/icons">
+        <file>user_icon.png</file>
+        <file>filter_icon.png</file>
+        <file>help_icon.png</file>
+        <file>home_icon.png</file>
+        <file>rocket_icon_old.png</file>
+        <file>telescope_icon.png</file>
+        <file>rocket_icon.png</file>
+        <file>favorite.svg</file>
+        <file>favorited.svg</file>
+    </qresource>
+</RCC>

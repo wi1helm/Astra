@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>StarManagement</class>
+ <widget class="QWidget" name="StarManagement">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>400</width>
+    <height>347</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <layout class="QGridLayout" name="gridLayout">
+   <item row="5" column="10">
+    <widget class="QLineEdit" name="le_ID">
+     <property name="readOnly">
+      <bool>false</bool>
+     </property>
+    </widget>
+   </item>
+   <item row="3" column="2" colspan="7">
+    <widget class="QLineEdit" name="le_dec"/>
+   </item>
+   <item row="2" column="0">
+    <widget class="QLabel" name="l_ra">
+     <property name="text">
+      <string>ra:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="7" column="0">
+    <widget class="QLabel" name="l_mass">
+     <property name="text">
+      <string> mass (M☉):</string>
+     </property>
+    </widget>
+   </item>
+   <item row="2" column="1" colspan="7">
+    <widget class="QLineEdit" name="le_ra"/>
+   </item>
+   <item row="5" column="9">
+    <widget class="QLabel" name="l_ID">
+     <property name="text">
+      <string>ID: </string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="10">
+    <widget class="QTextEdit" name="te_errorbox">
+     <property name="readOnly">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item row="9" column="10">
+    <widget class="QPushButton" name="b_addstar">
+     <property name="text">
+      <string>add star</string>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="5" colspan="4">
+    <widget class="QLineEdit" name="le_distance"/>
+   </item>
+   <item row="9" column="8">
+    <widget class="QPushButton" name="b_changestar">
+     <property name="text">
+      <string>change star</string>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="3" colspan="6">
+    <widget class="QLineEdit" name="le_name"/>
+   </item>
+   <item row="7" column="5" colspan="3">
+    <widget class="QLineEdit" name="le_mass"/>
+   </item>
+   <item row="3" column="0" colspan="2">
+    <widget class="QLabel" name="l_dec">
+     <property name="text">
+      <string>Dec:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="0" colspan="6">
+    <widget class="QLabel" name="l_spectral_class">
+     <property name="text">
+      <string>Spectral class:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="6" colspan="2">
+    <widget class="QLineEdit" name="le_diameter"/>
+   </item>
+   <item row="0" column="10">
+    <widget class="QLabel" name="l_errorbox">
+     <property name="text">
+      <string>ErrorBox:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="0" colspan="6">
+    <widget class="QLabel" name="n_diameter">
+     <property name="text">
+      <string> Diameter (D☉):</string>
+     </property>
+    </widget>
+   </item>
+   <item row="0" column="0" colspan="3">
+    <widget class="QLabel" name="l_name">
+     <property name="text">
+      <string>Name:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="5" column="0" colspan="5">
+    <widget class="QLabel" name="l_distance">
+     <property name="text">
+      <string>Distance (ly):</string>
+     </property>
+    </widget>
+   </item>
+   <item row="9" column="0" colspan="8">
+    <widget class="QPushButton" name="b_removestar">
+     <property name="text">
+      <string>remove star</string>
+     </property>
+    </widget>
+   </item>
+   <item row="4" column="6">
+    <widget class="QLineEdit" name="le_spectral_class"/>
+   </item>
+   <item row="6" column="0">
+    <widget class="QLabel" name="l_luminosity">
+     <property name="text">
+      <string>Luminosity:</string>
+     </property>
+    </widget>
+   </item>
+   <item row="6" column="6" colspan="3">
+    <widget class="QLineEdit" name="luminosity"/>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

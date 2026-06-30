@@ -1,0 +1,664 @@
+@startuml
+
+class Account{
+    +Account()
+    +Account(QString name,QString role,unsigned long long int id)
+    +~Account()
+    +isValid() : bool
+    +getName() : QString
+    +getRole() : QString
+    +getID() : unsigned long long int
+    -name : QString
+    -role : QString
+    -id : unsigned long long int
+    -valid : bool
+}
+
+class Body{
+    +Body(QString name,Position* position,double radius,double mass)
+    +~Body()
+    +computeRender() : void
+    +getName() : QString
+    +setName(const QString &name) : void
+    +getMass() : double
+    +setMass(double mass) : void
+    +getPosition() : Position*
+    +setPosition(Position* pos) : void
+    +getRenderPosition() : Position
+    +setRenderPosition(Position* position) : void
+    +getRadius() : double 
+    +setRadius(double radius) : void
+    +getRenderRadius() : double
+    +setRenderRadius(double radius) : void
+    #name : QString
+    #position : Position*
+    #renderPosition : Position
+    #radius : double
+    #renderRadius : double
+    #mass : double
+}
+
+class Star {
+    +Star(const QString name, const double radius, const QColor color, Position *position, const QString spectralclass, const double luminosity, const double mass, const int id)
+    +getSpectralClass() : QString
+    +setSectralClass(Const QString &spectralclass) : void
+    +getLuminosity() : double
+    +setLuminosity(double luminosity) : void
+    +getRenderLuminosity() : double
+    +getColor() : QColor
+    +setColor(QColor colour) : void
+    +getID() : int
+    +computeRender() override: void
+    +getSolarRaduis() : double
+    +getSolarLuminocity() : double
+    +getSolarMass() : double
+    +getDistance() : double
+}
+
+class DataBuilder {
+    +DataBuilder()
+    +read(const Reader &reader) : DataBuilder&
+    +calcDistance(const QString &out) : DataBuilder&
+    +calcmagnitude(const QString &out) : DataBuilder&
+    +calcTemperature(const QString &out) : DataBuilder&
+    +calcLuminosity(const QString &out) : DataBuilder&
+    +calcRadiusAndDiameter(const QString &out1, const QString &out2) : DataBuilder&
+    +calcmass(const QString &out) : DataBuilder&
+    +calcColor(const QString &out) : DataBuilder&
+    +calcSpectralClass(const QString &out) : DataBuilder&
+    +filter(const QVector<QString> &required) : DataBuilder&
+    +limit(int n) : DataBuilder&
+    +cleanNames() : DataBuilder&
+    +write(const QString &path, const QVector<QString> &columns, const QString &separator) : DataBuilder&
+    +build() : Dataset
+    -dataset : Dataset
+}
+
+class DataEntry {
+    +DataEntry()
+    +add(const QString &key, const QString &value) : void
+    +merge(const DataEntry &other) : void
+    +has(const QString &key) : bool
+    +value(const QString &key) : QString
+    +values(const QString &key) : constQSet<QString>& 
+    +properties() : const QMap<QString, QSet<QString>>&
+    +id() : QString
+    +clear() : void
+    -properties_ : QMap<QString, QSet<QString>>
+}
+
+class DataSet {
+    +DataSet()
+    +add(const DataEntry &entry) : void
+    +merge(const DataSet &other) : void
+    +entries() : QMap<QString, DataEntry>&
+    +size() : int
+    -entries_ : QMap>QString, DataEntry>
+}
+
+class IController {
+    +IController()
+    +getStarManager() : virtual StarManager*
+    +getSessionManager : virtualSessionManager*
+    ==Public Slots==
+    +onStarDelete(const int starID) : virtual void
+}
+
+class Controller {
+    +Controller(StarManager *starManager, SessionManager *sessionManager)
+    +getStarManager() override : StarManager*
+    +getSessionManager() override : SessionManager*
+    -starManager : StarManager* 
+    -sessionManager : SessionManager*
+    ==Public Slots==
+    onStarDelete(const int starID) override : void
+}
+
+class IDataBase {
+    +~IDataBase() : virtual
+    +open(const QString &dbName) : virtual bool
+    +close() : virtual bool
+    +isOpen() : virtual bool
+    +execute(const QString &query) : virtual bool
+    +getTable(const QString &table, const QVector<QString> &fields) : virtual QVector<QVector<QString>>
+    +searchTable(const QString &table, const QVector>QString> &fields, const QString &spec) : virtual QVector<QVector>QString>>
+    +getTableSize(const QString &tablename) : virtual unsigned long int
+    +insertRow(const QString &table, const QVariantMap &values) : virtual bool
+    +getDuplicates(const QString &table, const QVector<QString> &returnfields, const QString &field, const QString &data) : virtual QVector<QVector>Qstring>>
+}
+
+class SQLiteDataBase {
+    +SQLiteDataBase()
+    +~SQLiteDataBase() override
+    +open(const QString &dbName) override : bool
+    +close() override : void
+    +isOpen() override : bool
+    +execute(const QString &query) override : bool
+    +insertRow(const QString &table, const QVariantMap &values) override : bool
+    +getTable(const QString &table, const QVector<QString> &fields) override : QVector>QVector>QString>>
+    +searchtable(const QString table, const QVector<QString> &fields, const QString &spec) override : QVector<QVector>QString>>
+    +getTableSize(const QString &tablename) override : unsigned long int
+    +getDuplicates(const QString &table, const QVector<QString> &returnfields, const QString &field, const QString &data) override : QVector<QVector>QString>>
+    -db : QSqlDatabase
+}
+
+class IDataGenerator {
+    +~IDataGenerator() : virtual
+    +generate() : virtual DataSet
+}
+
+class DefaultDataGenerator {
+    +generate() override : DataSet
+}
+
+class Position{
+    +~Position() : virtual
+    +toVector() : virtual QVector3D
+    +getDistance() : virtual double
+    +setVector(const QVector3D &v) : virtual void
+}
+
+class CartesianPosition {
+    +CartesianPosition(double x, double y, double z)
+    +CartesianPosition(QVector3D vector)
+    +toVector() override : QVector3D
+    +getDistance() override : double
+    +setVector(const QVector3D &vector) override : void
+    -position : QVector3D
+}
+
+class EquatorialPosition {
+    +EquatorialPosition(double ra, double dec, double distance)
+    +toVector() override : QVector3D
+    +getDistance() override : double
+    +setVector(const QVector3D &v) override : void
+    +getRa() : double
+    +getDec() : double
+    -ra : double
+    -dec : double
+    -distance : double
+}
+
+class View {
+    +View(controller &controller)
+    +~View()
+    -createOverlay(Controller &controller) : void
+    -galaxy : Galaxy*
+    -star : StarSidebar*
+    -middle : Middle*
+    -user : UserSidebar*
+    -zoom : ZoomSlider*
+    -help : HelpWidget*
+    -loadingWidget : Loading*
+}
+
+class SessionManager {
+    +SessionManager(IDataBase *database, StarManager *starManager, QObject *parent)
+    +~SessionManager()
+    +setup() : bool 
+    +init() : void
+    +signup(QString username, QString password) : bool
+    +login(QString username, QString password) : bool
+    +logout() : void
+    +changePassword(unsigned long long int id, const QString &password) : bool
+    +changeRole(const QString &username, const QString &rolename) : bool
+    +addAccount(const QString &username, const QString &password, const QString &salt, const QString &role, const QString &ignore) : bool
+    +removeAccount(unsigned long long int id) : bool
+    +getAccount(const QString &username)  Account
+    +getCurrentAccount() : Account*
+    +getDatabase() : IDataBase*
+    +favourites(const Account &account) : QList<Star*>
+    +addFavourite(const Account &account, Star *star) : bool
+    +removeFavourite(const Account &account, Star *star) : bool
+    +isFavourite(const Account &account, Star *star) : bool
+    +userExists(const QString &username) : bool
+    +userExists(unsigned long long int id) : bool
+    + removeDatabaseRow(unsigned long long int id, const QString &table) : bool
+    -currentAccount : Account*
+    -database : IDataBase*
+    -getRawAccount(const QString& username) : QVector<QString>
+    ==Signals==
+    ready() : void
+}
+
+class StarManager {
+    +StarManager(IdataBase *database, IDataGenerator *datagenerator, QObject *parent)
+    +~StarManager()
+    +addStarToDB(QString name, double diameter, double ra, double dec, double distance, double mass, QString Spectralclass, QColor color, double luminosity) : bool
+    +addStar(QString name, double diameter, double ra, double dec, double distance, double mass, QString Spectralclass, QColor color, double luminosity) : bool
+    +removeStar(const QString &name) : bool
+    +removeStar(unsigned long long int id) : bool
+    +changeStar(const QString &name, const QVector<QString> &column, const QVector<QString> &values) : bool
+    +changeStar(unsigned long long int id, const QVector<QString> &column, const QVector<QString> &values) : bool
+    +getFromDb() : QVector<Star*>
+    +getFromDataset(DataSet &dataset) : QVector<Star*>
+    +setup() : bool
+    +init() : void
+    +clear() : void
+    +load(const QVector<Star*> &stars) : void
+    +fillDatabaseFromDataset(DataSet &dataset) : void
+    +search(const QString &starname, const QVector<QString> &whatfilter, const QVector<QString> &filters) : QList<Star*>
+    +getStars() : QList<Star*>
+    +getById() : QHash<int, star*>
+    +getDuplicateStars(const QString &name) : QList<Star*>
+    +getSun() : Star*
+    +getSelected() : Star*
+    +setSelected(Star *star) : void
+    -selected : Star*
+    -database : IdataBase*
+    -datagenerator : IDataGenerator*
+    -byId : QHash<int, Star*>
+    -addStarObject(const QString& name, unsigned long long int id) : bool
+    -changeStarObject(const QString& name, unsigned long long int id) : bool
+    -removeStarObject(const QString& name, unsigned long long int id) : bool
+    ==Signals==
+    render() : void
+    setLoadingText(QString msg) : void
+}
+
+class FavouriteButton {
+    +FavouriteButton(Controller &controller, QWidget parent, QSize size)
+    +setStar(Star *star)
+    -isFavourited(Account* account) : bool
+    -controller : Controller&
+    -currentStar : Star*
+    ==Public Slots==
+    +updateState()
+    ==Private Slots==
+    -handleClick()
+}
+
+class FilterButton {
+    +FilterButton(QWidget *parent, QSize size)
+}
+
+class HelpButton {
+    +HelpButton(QWidget *parent, QSize size)
+}
+
+class HomeButton {
+    +HomeButton(QWidget *parent, QSize size)
+}
+
+class PerspectiveButton {
+    +PerspectiveButton(QWidget *parent, QSize size)
+}
+
+class UserButton {
+    +UserButton(QWidget *parent, QSize size)
+}
+
+class AdminPanel {
+    +AdminPanel(IController &controller, Galaxy &galaxy, QWidget *parent)
+    +~AdminPanel()
+    -ui : Ui::AdminPanel*
+    -controller : IController&
+    -galaxy : Galaxy&
+    ==Private Slots==
+    -onManageUserClicked() : void
+    -onManageStarClicked() : void
+}
+
+class FilterWidget {
+    +FilterWidget(Controller &controlref, QWidget *parent)
+    +~FilterWidget()
+    +getDiameterMin() : QString
+    +getDiameterMax() : QString
+    +getMassMin() : QString
+    +getMassMax() : QString
+    +getDistMin() : QString
+    +getDistMax() : QString
+    +getLuminosityMin() : QString
+    +getLuminosityMax() : QString
+    +getRaMin() : QString
+    +getRaMax() : QString
+    +getDecMin() : QString
+    +getDecMax() : QString
+    +getSpectralClass() : QString
+    +isDiameterFiltered() : bool
+    +isMassFiltered() : bool
+    +isDistFiltered() : bool
+    +isSpectralClassFiltered() : bool
+    +isRaFiltered() : bool
+    +isDecFiltered() : bool
+    +isLuminosityFiltered() : bool
+    +applyStyle() : void
+    -ui : Ui::FilterWidget*
+    -controller : Controller&
+    -spectralclass : QString
+    -isdiameterfiltered : bool
+    -ismassfiltered : bool
+    -isdistancefiltered : bool
+    -israfiltered : bool
+    -isdecfiltered : bool
+    -isluminosityfiltered : bool
+    -isspectralclassfiltered : bool
+    -paintEvent(QPaintEvent *event) override : void
+    ==Public Slots==
+    +on_b_apply_filters_clicked() : void
+    +QPoint pos) : void
+    +spectralClassFilter() : void
+    ==Signals==
+    FilterToRender(const QList<Star*> &to_render) : void
+}
+
+class HelpWidget {
+    +HelpWidget(QWidget *parent)
+    +~HelpWidget()
+    -ui : Ui::HelpWidget*
+    -information : std::vector<QString>
+    -iterator : std::vector<QString>::const_iterator
+    -first_press : bool
+    -reset() : void
+    ==Public Slots==
+    +toggle() : void
+    ==Private Slots==
+    -on_b_ok_clicked() : void
+    -on_b_skip_clicked() : void
+}
+
+class Loading {
+    +Loading(QWidget *parent)
+    -messageLabel : QLabel*
+    ==Public Slots==
+    +showText(const QString &text) : void
+    +hideText() : void
+}
+
+class Middle {
+    +Middle(Controller &controller, Galaxy &galaxy, QWidget *parent)
+    -createSearch() : void
+    -createButtons() : void
+    -layout : QVBoxLayout*
+    -searchLayout : QHBoxLayout*
+    -buttonsLayout : QHBoxLayout*
+    -userButton : UserButton*
+    -homeButton : HomeButton*
+    -helpButton : HelpButton*
+    -controller : Controller&
+    -galaxy : Galaxy&
+    -perspectiveButton : PerspectiveButton*
+    -searchBar : SearchBar*
+    -filterButton : FilterButton*
+    -filterwidget : FilterWidget
+    ==Signals==
+    userButtonClicked() : void
+    helpButtonClicked() : void
+    homeButtonClicked() : void
+    perspectiveButtonClicked() : void
+    filterButtonClicked(QPoint pos) : void
+}
+
+class Results {
+    +Results(int rows, const QList<Star*> data, Galaxy &g, QWidget *parent)
+    +~Results()
+    +loadPage() : void
+    -ui : Ui::Results*
+    -page : int
+    -max_page : int
+    -data : QList<Star*>
+    -g : Galaxy&
+    -rowcount : char
+    ==Private Slots==
+    -on_b_next_clicked() : void
+    -on_b_prev_clicked() : void
+    -onCellClicked(int row, int column) : void
+}
+
+class SearchBar {
+    +SearchBar(Controller &controller, FilterWidget &filters, Galaxy &g, QWidget *parent)
+    +~SearchBar()
+    -ui : Ui::SearchBar*
+    -c : Controller&
+    -filters : FilterWidget&
+    -g : Galaxy&
+    ==Private Slots==
+    -search() : void
+}
+
+class StarManagement {
+    +StarManagement(IController &controller, bool deleteOnClose, QWidget *parent)
+    +~StarManagement()
+    -ui : Ui::StarManagement*
+    -controller : IController
+    ==Private Slots==
+    -onRemoveStarClicked() : void
+    -onAddStarClicked() : void
+    -onChangeStarClicked() : void
+    ==Signals==
+    renderChange(const QList<Star*>& stars) : void
+    deleteFavourites(const int StarID) : void
+}
+
+class StarSidebar {
+    +StarSidebar(Controller &controller, QWidget *parent)
+    +getFavouriteButton() : FavouriteButton*
+    -outerLayout : QVBoxLayout*
+    -layout : QVBoxLayout*
+    -container : QWidget*
+    -nameLabel : QLabel*
+    -favButton : FavouriteButton*
+    -spectralClassLabel : QLabel*
+    -massLabel : QLabel*
+    -colorLabel : QLabel*
+    -diameterLabel : QLabel*
+    -distanceFromSun : QLabel*
+    -luminosityLabel : QLabel*
+    -positionLabel : QLabel*
+    -chartView : QChartView*
+    -controller : Controller&
+    ==Public Slots==
+    +openInfo() : void
+    +spectralChart() : void
+}
+
+class UserManagement {
+    +UserManagement(Icontroller &controller, bool deleteOnClose, QWidget *parent)
+    +~UserManagement()
+    -ui : Ui::UserManagement*
+    -controller : IController&
+    ==Private Slots==
+    -getUserInfoClicked() : void
+    -deleteUserClicked() : void
+    -changePasswordClicked() : void
+    -changeRoleClicked() : void
+    -deleteFavouriteClicked() : void
+}
+
+class UserSidebar {
+    +UserSidebar(Controller &controller, Galaxy &g, QWidget *parent)
+    +getUserWidget() : UserWidget*
+    -createUserSidebar(Controller &controller) : void
+    -layout : QVBoxLayout*
+    -userWidget : UserWidget*
+    galaxy : Galaxy&
+    ==Public Slots==
+    +toggle() : void
+}
+
+class UserWidget {
+    +UserWidget(Icontroller &c, Galaxy &g, QWidget *parent)
+    +~UserWidget()
+    -c : Icontroller*
+    -galaxyref : Galaxy&
+    -titleLabel : QLabel*
+    -statusDot : QLabel*
+    -usernameInput : QLineEdit*
+    -passwordInput : QLineEdit*
+    -loginButton : QPushButton*
+    -signupButton : QPushButton*
+    -logoutButton : QPushButton*
+    -adminButton : QPushButton*
+    -favouritesButton : QPushButton*
+    -errorBox : QTextEdit*
+    -buildUI() : void
+    -applyStyle() : void
+    -setMessage(const QString& msg, bool success) : void
+    ==Signals==
+    loggedOut()
+    loggedIn()
+    ==Private Slots==
+    -on_b_login_clicked() : void
+    -on_b_singup_clicked() : void
+    -on_b_admin_clicked() : void
+    -on_b_logout_clicked() : void
+    -on_b_favourites_clicked() : void
+}
+
+class Zoom {
+    +Zoom(QWidget *parent)
+    +~Zoom()
+    -ui : Ui::Zoom
+    ==Signals==
+    zoomScroller(int value)
+    zoomUpdated(int value)
+    ==Public Slots==
+    +zoomWhatValue(int value)
+}
+
+class ZoomSlider {
+    +ZoomSlider(QWidget *parent)
+    layout : QVBoxLayout*
+    zoomSlider : Zoom*
+    ==Signals==
+    zoomSliderSlid(int zoomValue) : void
+    zoomSliderUpdate(int value) : void
+    ==Public Slots==
+    +onZoomUpdate(int value) : void
+}
+
+class Reader {
+    +Reader(const QString &path, const QVector<QString> &columns, const QString &seperator)
+    +read() : DataSet
+    -path : QString
+    -columns : QVector<QString>
+    -seperator : QString
+}
+
+class Galaxy {
+    +Galaxy(Controller &controller, QWidget *parent)
+    +onStarClicked(int index) : void Q_INVOKABLE
+    +onStarDoubleClicked(int index) : void Q_INVOKABLE
+    +updateZoom(int delta) : void Q_INVOKABLE
+    +selectStar(const Star* star) : void
+    +orbitStar(const Star* star) : void
+    +orbitPoint(const QVector3D position, double radius) : void
+    +setZoom(double radius, const bool perspectiveButtonCall) : void
+    +setCamera(const QVector3D origin, const double radius, const double yaw, const double pitch) : void
+    -instancer : StarInstancer
+    -controller : Controller&
+    -renderList : QVector<Star*>
+    -inverseRenderList : QHash<Star*, int>
+    -currentMinZoom() : double
+    ==Signals==
+    openInfo() : void
+    zoomUpdateSlider(int zoomValue) : void 
+    doneRendering() : void
+    setLoadingText(QString msg) : void
+    ==Public Slots==
+    +render(const QList<Star*> &stars) : void
+}
+
+class StarInstancer {
+    +StarInstancer(QQuick3DObject* parent)
+    +render(const QList<Star*> &stars) : void
+    #getInstanceBuffer(int *instanceCount) override : QByteArray
+    -spectralMapping : const QHash<QString, float>
+    -buffer : QByteArray
+    -count : int
+    -timer : QElapsedTimer
+}
+
+Star --|> Body
+Body --> Position
+DataBuilder *.. DataSet
+DataSet *.. DataEntry
+Controller --|> IController
+Controller --> StarManager
+Controller --> SessionManager
+SQLiteDataBase --|> IDataBase
+IDataGenerator ..> DataSet : generates
+DefaultDataGenerator --|> IDataGenerator
+CartesianPosition --|> Position
+EquatorialPosition --|> Position
+View ..> Controller : uses
+View *.. Galaxy
+View *.. StarSidebar
+View *.. Middle
+View *.. UserSidebar
+View *.. ZoomSlider
+View *.. HelpWidget
+View *.. Loading
+SessionManager --> IDataBase
+SessionManager --> StarManager :uses
+SessionManager *.. Account
+StarManager --> IDataBase
+StarManager --> IDataGenerator
+StarManager *.. Star
+FavouriteButton --> Controller
+FavouriteButton --> Star
+FavouriteButton ..> Account
+AdminPanel --> IController
+AdminPanel --> Galaxy
+FilterWidget --> Controller
+FilterWidget --> Galaxy
+FilterWidget ..> Star : uses
+Middle *.. UserButton
+Middle *.. HomeButton
+Middle *.. HelpButton
+Middle *.. SearchBar
+Middle *.. FilterButton
+Middle *.. FilterWidget
+Middle --> Controller
+Middle --> Galaxy
+Results --> Galaxy
+Results ..> Star : uses
+SearchBar --> Controller
+SearchBar --> FilterWidget
+SearchBar --> Galaxy
+StarManagement --> IController
+StarManagement ..> Star : uses
+StarSidebar --> Controller
+StarSidebar *.. FavouriteButton
+UserManagement --> IController
+UserSidebar *.. UserWidget
+UserSidebar --> Controller
+UserSidebar --> Galaxy
+UserWidget --> Icontroller
+UserWidget --> Galaxy
+ZoomSlider *.. Zoom
+Reader ..> DataSet : generates
+Galaxy --> Controller
+Galaxy *.. StarInstancer
+Galaxy --> Star
+StarInstancer --> Star
+StarInstancer --|> QQuick3DObject
+
+'QT connection
+View --|> QMainWindow
+SessionManager --|> QObject
+StarManager --|> QObject
+
+FavouriteButton --|> QToolButton
+FilterButton --|> QToolButton
+HelpButton --|> QToolButton
+HomeButton --|> QToolButton
+PerspectiveButton --|> QToolButton
+UserButton --|> QToolButton
+
+AdminPanel --|> QWidget
+FilterWidget --|> QWidget
+HelpWidget --|> QWidget
+Loading --|> QWidget
+Middle --|> QWidget
+Results --|> QWidget
+SearchBar --|> QWidget
+StarManagement --|> QWidget
+StarSidebar --|> QWidget
+UserManagement --|> QWidget
+UserSidebar --|> QWidget
+UserWidget --|> QWidget
+Zoom --|> QWidget
+ZoomSlider --|> QWidget
+
+@enduml

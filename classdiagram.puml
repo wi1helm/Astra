@@ -1,0 +1,88 @@
+@startuml classdiagram
+
+'Basklass för objekt (Astro = Astronomical)
+class AstroObject {
+    + virtual AstroObject(name, position)
+    + AstroObject(name, posX, posY, posZ)
+    # name : QString
+    # position : Q3DVector
+}
+
+'Klass för stjärnor
+/'
+Det finns qreal som kan ersätta double via <QtTypes>
+Solar masses eller kg? Båda? Convertera med hjälpfunktion mellan dem med knapptryck?
+type = "gul dvärgstjärna" ect.
+'/
+class Star {
+    + Star(name, position, spectralclass, type, Diameter, mass)
+    - spectralclass : char
+    - type : QString
+    - diameter : double
+    - mass : double
+    - colour : enum_Colour
+}
+
+'klass för användare
+/'
+Första användaren som skapas blir admin
+För alla andra användare måste en admin gå in och lägga till dem som admin
+När lösenordet sparas, ska det krypteras eller bara sparas i plaintext? (Hej -> kryptering -> Jämför databas krypterat lösen)
+'/
+class Account {
+    + virtual User(name, password)
+    + addFavourite()
+    + removeFavourite()
+    # name : QString
+    # password : QString
+    # favourites
+}
+
+'Remove user måste ha protection från att ta bort sig själv/sista admin
+class Admin {
+    + Admin(name, password)
+    + addAdmin(username : QString)
+    + removeUser(username : QString)
+}
+
+'qint32 är samma typ som std::uint32, finns upp till 128, (unsigned int) <QtTypes>, ID till for databas
+class User {
+    - userid : qint32
+}
+
+enum colour {
+    yellow
+    orange
+    red
+    blue
+    white
+
+    --
+    code : Q_colour_code
+}
+
+'Osäker på hur man kan forma klassen, speciellt för att få olika queries samt skapa tables
+'Kommer inte riktigt ihåg hur man skapade en klass där det bara får finnas en instance
+class DatabaseHandler {
+    + getInstance() : static
+    + addTable(name : QString)
+    + removeTable(name : QString)
+    + addEntry()
+    + getData(query)
+    - DatabaseHandler("QSQLITE", dbname : QString)
+    - ~DatabaseHandler()
+    - Databaseptr : ptr
+}
+
+'connections
+Star --|> AstroObject
+Star -> colour
+
+Admin --|> Account
+User --|> Account
+
+'Databasehandler borde veta om hur klasserna fungerar och kan översätta dem mellan databas och c++ klass
+AstroObject <- DatabaseHandler
+DatabaseHandler -> Account
+
+@enduml

@@ -1,0 +1,11 @@
+<RCC>
+    <qresource prefix="/textures/star">
+        <file>sun.png</file>
+        <file>sun.jpg</file>
+        <file>sun-hsl.jpg</file>
+        <file>star_sprite_sheet.png</file>
+    </qresource>
+    <qresource prefix="/textures/fun">
+        <file>fireball.png</file>
+    </qresource>
+</RCC>

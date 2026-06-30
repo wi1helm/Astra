@@ -1,0 +1,10 @@
+#ignore .exe files
+*.exe
+*.DB_STORE
+#ignore build folder for cmake
+**/build
+**/.qtcreator
+#ignore .db files so all files are local across our machines
+*.db
+
+
